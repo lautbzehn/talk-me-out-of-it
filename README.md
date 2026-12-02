@@ -203,4 +203,4 @@ What it is not: live. Running the council for visitors would need a hosted model
 
 ---
 
-© 2026 Dan West. All rights reserved. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Built by Dan West. All rights reserved. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
