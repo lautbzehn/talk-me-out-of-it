@@ -38,8 +38,8 @@
   <img src="docs/screenshots/home.jpg" width="100%" alt="The landing page: the council's five orbs, the glowing name, the hook, and the start of the How it works section below">
 </p>
 <p>
-  <img src="docs/screenshots/debate.jpg" width="49%" alt="A verdict card, Buy at 5.8 of 10 for noise-cancelling headphones, and the debate below it as a group chat">
-  <img src="docs/screenshots/under-the-hood.jpg" width="49%" alt="Under the hood: every model call, tool call and retry of the run on a scrubbable timeline">
+  <img src="docs/screenshots/debate.jpg" width="49%" alt="The noise-cancelling headphones debate as a group chat, beside Under the hood: every model call and tool call of the run on a scrubbable timeline that plays in step with the chat">
+  <img src="docs/screenshots/under-the-hood.jpg" width="49%" alt="The rest of Under the hood: how the code worked out the 5.8 Buy verdict from the saved ratings, the run in numbers, and what each member was told">
 </p>
 
 ## Highlights

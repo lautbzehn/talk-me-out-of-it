@@ -1,5 +1,5 @@
 # Progress Tracker
-v1.46 · 10.29.2026
+v1.47 · 12.04.2026
 
 Two trackers, two jobs:
 - **Live steps:** the Tasks pane on the right of the Claude Code window shows every step of the current session as it happens.
@@ -764,6 +764,14 @@ Dan asked for the chat and the Under the hood demo to always play together, side
 
 **Concepts introduced:** an animation-frame clock (`requestAnimationFrame` calls a function before each screen refresh, about 60 times a second, and stops while the tab is hidden); one source of truth that several views subscribe to; sticky positioning (an element scrolls with the page until it reaches an edge, then stays there while its container is on screen).
 
+### Step 16: UI v0.7 shipped (done 12.04.2026, Opus 5.5, Dan's go)
+
+- **Released.** Pull request 4 brought up to date with `main` (the README © change and two Dependabot updates merged in cleanly), dated v0.7 · 12.04.2026 in `ui/src/version.ts` and CHANGELOG.md (it was built 10.29.2026), CI passed, merged as `4e54a0d`.
+- **Deployed** from `ui/` with `npm run deploy`: Worker `talk-me-out-of-it`, version `92b9c9b4-8d7c-4162-8f8e-200918e8413c`, 13 changed files, new bundle `index-D0nbBX4k.js`. Rollback if ever needed: `npx wrangler rollback e1d715b4-e4f2-4e02-a520-b584a6cb9996` from `ui/` (the v0.6 version).
+- **Checked on the live site** in headless Chrome: the footer reads v0.7 · 12.04.2026; sampled every 100 ms through round 1, each member's typing dots appear and clear on the same sample as that member's row in the trace starts and finishes; side by side at 1280 px, the trace pinned above the chat at 390 px, no sideways scroll, no console errors. The screen-reader line ("The Analyst is typing") follows 0.7 s later on purpose (`ANNOUNCE_AFTER_MS`), so it is not a lag in the replay.
+- **README screenshots** retaken from the live site (`node ui/scripts/screenshots.mjs https://talk.icarianforge.com`, then JPEG at quality 82), on branch `docs/v07-screenshots`: the debate shot is now the chat beside the trace (2304 by 2000), and the Under the hood shot is the rest of it below (scoring math, run in numbers, brief). Their alt text says so.
+- **Not done:** the portfolio's images on www.icarianforge.com/work/talk-me-out-of-it/ still show the v0.6 layout; not heard in a real screen reader.
+
 Still to do (Phase 8 as a whole):
 - **Follow the portfolio's structure** (Dan, 10.29.2026; what the sibling projects do is in memory `project-follow-portfolio-structure`, and the templates are `~/AI Projects/the-unlisted` and `PM AI Workflow Tool`). This replaces the earlier plan to deploy on Cloudflare Pages. Proposed conversion, approved in order by Dan: (1) **done on branch `deploy/worker-config`, see Step 3 below**: a `wrangler.jsonc` serving `ui/dist` as a Worker with static assets on `talk.icarianforge.com`, deployed from the Mac with `npm run deploy`; (2) the repo skeleton: **done on the branch: see Steps 4 and 5**; (3) docs in the family format: **README, architecture doc, seven decision records, banner and screenshots done, see Steps 6 and 7**; (4) the branch, pull request and CI workflow, and the matching update to CLAUDE.md (his document; only with his go); (5) a work page, home card and short link in the `icarianforge-site` repo: **done on branch `work/talk-me-out-of-it` in that repo, see Step 10**. Open questions for Dan: adopt uv, ruff and mypy for the engine (new dev dependencies, like Temper), and send the portfolio's anonymous visit counts like The Unlisted does.
 - **README case study** (what it does, how the agent system works, an architecture diagram, key decisions, eval results) and an accessibility and speed check come within that conversion: the case study is done (Steps 6 and 7) and so is the check (Step 9, live). GitHub and Cloudflare need Dan: pushing and the Cloudflare account are his.
@@ -772,7 +780,7 @@ Phase 7 prep, checked 10.29.2026:
 - **Dev server:** `.claude/launch.json` has a `ui` entry for the browser pane (`npm run dev --prefix ui`, port 5173). Build with `npm run build --prefix ui`; `npm run typecheck --prefix ui` type-checks alone.
 
 Model for the next session (updated 10.29.2026, after Step 15):
-- **Dan first**: ship UI v0.7 (Step 15): merge its pull request once CI passes, `git pull` in the main checkout, then `cd "/Users/danwest/AI Projects/talk-me-out-of-it/ui" && npm run deploy` (the Worker Name line must say `talk-me-out-of-it`, and the output should upload changed files with a new `index-<hash>.js`). Then retake the README screenshots from the live site (`node ui/scripts/screenshots.mjs https://talk.icarianforge.com`, a Sonnet 5.5 job).
+- **Done 12.04.2026**: UI v0.7 shipped and the README screenshots retaken (Step 16). Left: the portfolio's Talk images (www.icarianforge.com/work/talk-me-out-of-it/) still show v0.6.
 - **Dan, also**: ship the portfolio's new images (Step 13; the GitHub button is already live); upload the social preview; decide on the CLAUDE.md changes it still lacks (the pull request flow, Workers instead of Pages, file-name versions); listen to the verdict card and the playhead slider in VoiceOver; look at a pasted link in a chat app; and the two open questions, sending visit counts to the portfolio and adopting uv, ruff and mypy.
 - **Sonnet 5.5** for any small fix after the deploy (a crop, a line of copy, a shorter first Mermaid diagram in the README) and for Dependabot's pull requests.
 - **Fable 5.1 or Opus 5.5** only if Dan picks a design-heavy step: a council that holds its ground (a scoring choice or one prompt rule) or a plan for live mode with a spending cap.
